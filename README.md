@@ -3,6 +3,6 @@
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/stack-dark.svg"><img src="cards/stack-light.svg" width="100%" alt="stack"></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/stats-dark.svg"><img src="cards/stats-light.svg" width="49%" alt="stats"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="cards/languages-dark.svg"><img src="cards/languages-light.svg" width="49%" alt="languages"></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/streak-dark.svg"><img src="cards/streak-light.svg" width="100%" alt="streak"></picture></p>
-<p align="center"><a href="https://github.com/skilliq1337"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project0-dark.svg"><img src="cards/project0-light.svg" width="49%" alt="project0"></picture></a></p>
+<p align="center"><a href="https://github.com/skilliq1337/skilliq"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/project0-dark.svg"><img src="cards/project0-light.svg" width="49%" alt="project0"></picture></a></p>
 <p align="center"><a href="https://github.com/skilliq1337"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/link-github-dark.svg"><img src="cards/link-github-light.svg" width="23%" alt="link-github"></picture></a></p>
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="cards/footer-dark.svg"><img src="cards/footer-light.svg" width="100%" alt="footer"></picture></p>
