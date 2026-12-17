@@ -26,6 +26,7 @@ const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>'
 const cut = (s,n) => String(s??'').length>n ? String(s).slice(0,n-1)+'…' : String(s??'');
 const sq = (x,y,s,f,delay) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s/5}" fill="${f}"${delay==null?'':` class="p" style="animation-delay:${delay.toFixed(2)}s"`}/>`;
 const tx = (x,y,s,size,fill,extra='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(s)}</text>`;
+const wrap = (s,n) => { const l=['']; for (const w of String(s).split(' ')) { const i=l.length-1; if ((l[i]+' '+w).trim().length>n) l.push(w); else l[i]=(l[i]+' '+w).trim(); } return l.length>2 ? [l[0],cut(l.slice(1).join(' '),n)] : l; };
 const card = (w,h,t,body,label) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace">
 <style>.p{animation:p 12s ease infinite backwards}@keyframes p{0%{opacity:0}5%,94%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){.p{animation:none}}</style>
 <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="18" fill="${t.bg}" stroke="${t.bd}" stroke-width="2"/>${body}${sample&&label?tx(w-24,30,'Sample data',14,t.mu,'text-anchor="end"'):''}</svg>`;
@@ -103,8 +104,8 @@ function cards(t) {
   if (best) b+=tx(36,215,`longest: ${days[bestEnd-best+1].date} to ${days[bestEnd].date}`,14,t.mu);
   out.streak=card(1280,240,t,b,true);
 
-  projects.slice(0,4).forEach((r,i)=>{ out['project'+i]=card(630,170,t,title(t,cut(r.name,38))+tx(32,86,cut(r.description||'No description yet',58),16,t.mu)
-    +sq(32,122,14,r.primaryLanguage?.color||t.s[3])+tx(56,135,r.primaryLanguage?.name||(r.url ? new URL(r.url).host : 'code'),15,t.tx),true); });
+  projects.slice(0,4).forEach((r,i)=>{ out['project'+i]=card(630,170,t,title(t,cut(r.name,38))+wrap(r.description||'No description yet',58).map((l,j)=>tx(32,76+j*24,l,16,t.mu)).join('')
+    +sq(32,122,14,r.primaryLanguage?.color||t.s[3])+tx(56,135,r.tags||r.primaryLanguage?.name||'code',15,t.tx),true); });
   for (const k of ['github',...Object.keys(cfg.links)]) out['link-'+k]=card(300,70,t,icon(k,28,23,24,t)+tx(62,42,k,20,t.tx));
   b=tx(40,52,'$ git push origin main',20,t.tx); for (let i=0;i<60;i++) b+=sq(40+i*20,70,16,t.s[0])+sq(40+i*20,70,16,t.s[3],i*0.07);
   b+=`<g class="p" style="animation-delay:4.5s">${tx(40,122,'Everything up-to-date',17,t.mu)}</g>`;

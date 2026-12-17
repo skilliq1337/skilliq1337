@@ -9,12 +9,49 @@
     "building SkilliQ, FikraLab, SecretArea and ATLAS",
     "exploring tech since the Windows XP and Vista days, 12+ years online"
   ],
-  "stack": ["Linux","Docker","VirtualBox","Packet Tracer","Cybersecurity","Full Stack","Android Studio","Unreal Engine","3ds Max","Revit","D5 Render","V-Ray","SketchUp","Blender"],
-  "projects": [
-    { "name": "SkilliQ", "url": "https://skilliq-1337.vercel.app", "description": "Cross-platform: Windows, Linux, macOS, Android, iOS" },
-    { "name": "FikraLab", "url": "https://fikralab.vercel.app", "description": "Cross-platform: Windows, Linux, macOS, Android, iOS" },
-    { "name": "SecretArea", "url": "https://secretarea.vercel.app", "description": "Cross-platform: Windows, Linux, macOS" },
-    { "name": "ATLAS", "url": "https://www.atlas1337vcard.site", "description": "My vCard, home of all my projects" }
+  "stack": [
+    "Linux",
+    "Docker",
+    "VirtualBox",
+    "Packet Tracer",
+    "Cybersecurity",
+    "Full Stack",
+    "Android Studio",
+    "Unreal Engine",
+    "3ds Max",
+    "Revit",
+    "D5 Render",
+    "V-Ray",
+    "SketchUp",
+    "Blender"
   ],
-  "links": { "vcard": "https://www.atlas1337vcard.site" }
+  "projects": [
+    {
+      "name": "SkilliQ",
+      "url": "https://skilliq-1337.vercel.app",
+      "description": "Distraction-free learning on the YouTube API: no notifications, just focused courses and certificates",
+      "tags": "Web · Windows · Linux · macOS · Android · iOS"
+    },
+    {
+      "name": "FikraLab",
+      "url": "https://fikralab.vercel.app",
+      "description": "All your micro tools in one place: resumes, invoices, quotes, QR codes, PDF and image tools",
+      "tags": "Web · Windows · Linux · macOS · Android · iOS"
+    },
+    {
+      "name": "SecretArea",
+      "url": "https://secretarea.vercel.app",
+      "description": "A content hub that gathers games, tools and more from around the web in one place",
+      "tags": "Web · Windows · Linux · macOS"
+    },
+    {
+      "name": "ATLAS",
+      "url": "https://www.atlas1337vcard.site",
+      "description": "Digital agency taking businesses from offline to online: websites, media buying and more",
+      "tags": "Digital agency"
+    }
+  ],
+  "links": {
+    "vcard": "https://www.atlas1337vcard.site"
+  }
 }
