@@ -50,10 +50,15 @@ let cur=0; for (let i=days.length-1;i>=0;i--) { if (days[i].contributionCount) c
 let si = {};
 try { si = await import('simple-icons'); } catch { console.log('simple-icons not installed'); }
 const norm = s => String(s).toLowerCase().replace(/\+/g,'plus').replace(/#/g,'sharp').replace(/\./g,'dot').replace(/[^a-z0-9]/g,'');
-const alias = {html:'html5',css:'css3',shell:'gnubash',vue:'vuedotjs',tailwind:'tailwindcss',nextjs:'nextdotjs',nodejs:'nodedotjs',java:'openjdk',packettracer:'cisco','3dsmax':'autodesk',revit:'autodeskrevit',scss:'sass',dockerfile:'docker',jupyternotebook:'jupyter'};
+const alias = {html:'html5',css:'css3',shell:'gnubash',vue:'vuedotjs',tailwind:'tailwindcss',nextjs:'nextdotjs',nodejs:'nodedotjs',java:'openjdk',cybersecurity:'kalilinux',packettracer:'cisco','3dsmax':'autodesk',revit:'autodeskrevit',scss:'sass',dockerfile:'docker',jupyternotebook:'jupyter'};
 const icons = Object.values(si).filter(i=>i?.path);
 function icon(name,x,y,size,t) {
-  const n=norm(name), i=icons.find(i=>i.slug===(alias[n]||n));
+  const n=norm(name);
+  const own={fullstack:'<path d="M12 3l9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+    d5render:'<path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+    vray:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'}[n];
+  if (own) return `<g transform="translate(${x} ${y}) scale(${size/24})" fill="none" stroke="${t.s[3]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${own}</g>`;
+  const i=icons.find(i=>i.slug===(alias[n]||n));
   if (!i) return sq(x,y,size,t.s[3]);
   const [r,g,b]=[0,2,4].map(k=>parseInt(i.hex.slice(k,k+2),16)), l=(r*299+g*587+b*114)/1000;
   const fill=(t===themes.dark?l<70:l>200) ? t.tx : '#'+i.hex;
