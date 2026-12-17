@@ -10,6 +10,7 @@ const d = sample ? { followers:{totalCount:0}, pullRequests:{totalCount:4}, issu
 
 const name = (cfg.name || cfg.username.replace(/\d+$/,'')).toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,8);
 const repos = d.repositories.nodes.filter(r => r.name.toLowerCase() !== cfg.username.toLowerCase());
+const projects = cfg.projects?.length ? cfg.projects : repos;
 const sizes = {};
 for (const r of repos) for (const e of r.languages.edges) (sizes[e.node.name] ??= {size:0,color:e.node.color||'#888'}).size += e.size;
 const total = Object.values(sizes).reduce((a,b)=>a+b.size,0);
@@ -48,7 +49,7 @@ let cur=0; for (let i=days.length-1;i>=0;i--) { if (days[i].contributionCount) c
 let si = {};
 try { si = await import('simple-icons'); } catch { console.log('simple-icons not installed'); }
 const norm = s => String(s).toLowerCase().replace(/\+/g,'plus').replace(/#/g,'sharp').replace(/\./g,'dot').replace(/[^a-z0-9]/g,'');
-const alias = {html:'html5',css:'css3',shell:'gnubash',vue:'vuedotjs',tailwind:'tailwindcss',nextjs:'nextdotjs',nodejs:'nodedotjs',java:'openjdk',scss:'sass',dockerfile:'docker',jupyternotebook:'jupyter'};
+const alias = {html:'html5',css:'css3',shell:'gnubash',vue:'vuedotjs',tailwind:'tailwindcss',nextjs:'nextdotjs',nodejs:'nodedotjs',java:'openjdk',packettracer:'cisco','3dsmax':'autodesk',revit:'autodeskrevit',scss:'sass',dockerfile:'docker',jupyternotebook:'jupyter'};
 const icons = Object.values(si).filter(i=>i?.path);
 function icon(name,x,y,size,t) {
   const n=norm(name), i=icons.find(i=>i.slug===(alias[n]||n));
@@ -102,8 +103,8 @@ function cards(t) {
   if (best) b+=tx(36,215,`longest: ${days[bestEnd-best+1].date} to ${days[bestEnd].date}`,14,t.mu);
   out.streak=card(1280,240,t,b,true);
 
-  repos.slice(0,4).forEach((r,i)=>{ out['project'+i]=card(630,170,t,title(t,cut(r.name,38))+tx(32,86,cut(r.description||'No description yet',58),16,t.mu)
-    +sq(32,122,14,r.primaryLanguage?.color||t.s[3])+tx(56,135,r.primaryLanguage?.name||'code',15,t.tx),true); });
+  projects.slice(0,4).forEach((r,i)=>{ out['project'+i]=card(630,170,t,title(t,cut(r.name,38))+tx(32,86,cut(r.description||'No description yet',58),16,t.mu)
+    +sq(32,122,14,r.primaryLanguage?.color||t.s[3])+tx(56,135,r.primaryLanguage?.name||(r.url ? new URL(r.url).host : 'code'),15,t.tx),true); });
   for (const k of ['github',...Object.keys(cfg.links)]) out['link-'+k]=card(300,70,t,icon(k,28,23,24,t)+tx(62,42,k,20,t.tx));
   b=tx(40,52,'$ git push origin main',20,t.tx); for (let i=0;i<60;i++) b+=sq(40+i*20,70,16,t.s[0])+sq(40+i*20,70,16,t.s[3],i*0.07);
   b+=`<g class="p" style="animation-delay:4.5s">${tx(40,122,'Everything up-to-date',17,t.mu)}</g>`;
@@ -118,6 +119,6 @@ for (const [mode,t] of Object.entries(themes)) for (const [k,svg] of Object.entr
 const pic=(k,w,url)=>{ const p=`<picture><source media="(prefers-color-scheme: dark)" srcset="cards/${k}-dark.svg"><img src="cards/${k}-light.svg" width="${w}" alt="${k}"></picture>`; return url?`<a href="${esc(url)}">${p}</a>`:p; };
 const full=['header','about','stack'].map(k=>pic(k,'100%'));
 fs.writeFileSync('README.md',[...full, pic('stats','49%')+' '+pic('languages','49%'), pic('streak','100%'),
-  repos.slice(0,4).map((r,i)=>pic('project'+i,'49%',r.url)).join(' '),
+  projects.slice(0,4).map((r,i)=>pic('project'+i,'49%',r.url)).join(' '),
   keys.filter(k=>k.startsWith('link-')).map(k=>pic(k,'23%',k==='link-github'?`https://github.com/${cfg.username}`:cfg.links[k.slice(5)])).join(' '),
   pic('footer','100%')].map(x=>`<p align="center">${x}</p>`).join('\n')+'\n');

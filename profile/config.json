@@ -1,1 +1,20 @@
-{ "username": "skilliq1337", "name": "", "role": "", "location": "", "about": [], "stack": [], "links": {} }
+{
+  "username": "skilliq1337",
+  "name": "SkilliQ",
+  "role": "Interior designer with a lifelong passion for technology",
+  "location": "Morocco",
+  "about": [
+    "learning cybersecurity and AI",
+    "sharpening my architecture and 3D design skills",
+    "building SkilliQ, FikraLab, SecretArea and ATLAS",
+    "exploring tech since the Windows XP and Vista days, 12+ years online"
+  ],
+  "stack": ["Linux","Docker","VirtualBox","Packet Tracer","Cybersecurity","Full Stack","Android Studio","Unreal Engine","3ds Max","Revit","D5 Render","V-Ray","SketchUp","Blender"],
+  "projects": [
+    { "name": "SkilliQ", "url": "https://skilliq-1337.vercel.app", "description": "Cross-platform: Windows, Linux, macOS, Android, iOS" },
+    { "name": "FikraLab", "url": "https://fikralab.vercel.app", "description": "Cross-platform: Windows, Linux, macOS, Android, iOS" },
+    { "name": "SecretArea", "url": "https://secretarea.vercel.app", "description": "Cross-platform: Windows, Linux, macOS" },
+    { "name": "ATLAS", "url": "https://www.atlas1337vcard.site", "description": "My vCard, home of all my projects" }
+  ],
+  "links": { "vcard": "https://www.atlas1337vcard.site" }
+}
