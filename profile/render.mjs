@@ -14,13 +14,13 @@ const sizes = {};
 for (const r of repos) for (const e of r.languages.edges) (sizes[e.node.name] ??= {size:0,color:e.node.color||'#888'}).size += e.size;
 const total = Object.values(sizes).reduce((a,b)=>a+b.size,0);
 const langs = Object.entries(sizes).sort((a,b)=>b[1].size-a[1].size);
-const stack = (cfg.stack.length ? cfg.stack : langs.map(l=>l[0])).slice(0,8);
+const stack = (cfg.stack.length ? cfg.stack : langs.map(l=>l[0])).slice(0,16);
 const about = cfg.about.length ? cfg.about : [repos[0] && `working on ${repos[0].name}`,
   langs[0] && `writing mostly ${langs[0][0]}`, `${d.repositories.totalCount} public repos and counting`,
   `init: joined GitHub in ${d.createdAt.slice(0,4)}`].filter(Boolean);
 
-const themes = { dark:{bg:'#140A0B',bd:'#2E1A1C',tx:'#FBF3EC',mu:'#A98F8B',s:['#24100F','#5A0D12','#9A1218','#E1141A','#FF5A5E']},
-  light:{bg:'#FBF3EC',bd:'#EAD3CC',tx:'#1E0B0C',mu:'#7A5E5A',s:['#F1E2DD','#F7C6BF','#F08A80','#E1141A','#9A0B10']} };
+const themes = { dark:{bg:'#0A0F1C',bd:'#1C2740',tx:'#F3F7FF',mu:'#8FA0BF',s:['#111A2E','#162456','#193CB8','#155DFC','#51A2FF']},
+  light:{bg:'#F5F8FF',bd:'#D3DFF5',tx:'#0B1430',mu:'#566689',s:['#E3ECFB','#BEDBFF','#51A2FF','#155DFC','#193CB8']} };
 const esc = s => String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cut = (s,n) => String(s??'').length>n ? String(s).slice(0,n-1)+'…' : String(s??'');
 const sq = (x,y,s,f,delay) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="${s/5}" fill="${f}"${delay==null?'':` class="p" style="animation-delay:${delay.toFixed(2)}s"`}/>`;
@@ -45,6 +45,19 @@ let best=0, bestEnd=0, run=0;
 days.forEach((x,i)=>{ run = x.contributionCount ? run+1 : 0; if (run>best) { best=run; bestEnd=i; } });
 let cur=0; for (let i=days.length-1;i>=0;i--) { if (days[i].contributionCount) cur++; else if (i<days.length-1) break; }
 
+let si = {};
+try { si = await import('simple-icons'); } catch { console.log('simple-icons not installed'); }
+const norm = s => String(s).toLowerCase().replace(/\+/g,'plus').replace(/#/g,'sharp').replace(/\./g,'dot').replace(/[^a-z0-9]/g,'');
+const alias = {html:'html5',css:'css3',shell:'gnubash',vue:'vuedotjs',tailwind:'tailwindcss',nextjs:'nextdotjs',nodejs:'nodedotjs',java:'openjdk',scss:'sass',dockerfile:'docker',jupyternotebook:'jupyter'};
+const icons = Object.values(si).filter(i=>i?.path);
+function icon(name,x,y,size,t) {
+  const n=norm(name), i=icons.find(i=>i.slug===(alias[n]||n));
+  if (!i) return sq(x,y,size,t.s[3]);
+  const [r,g,b]=[0,2,4].map(k=>parseInt(i.hex.slice(k,k+2),16)), l=(r*299+g*587+b*114)/1000;
+  const fill=(t===themes.dark?l<70:l>200) ? t.tx : '#'+i.hex;
+  return `<path transform="translate(${x} ${y}) scale(${size/24})" fill="${fill}" d="${i.path}"/>`;
+}
+
 function cards(t) {
   const out = {};
   let b='';
@@ -64,9 +77,9 @@ function cards(t) {
     b+=`<g class="p" style="animation-delay:${i*0.4}s">${sq(41,73+i*42,14,t.s[3])}${tx(76,86+i*42,h.toString(16).padStart(7,'0').slice(0,7),17,t.mu)}${tx(166,86+i*42,(i?'':'(HEAD -> main) ')+cut(m,80),17,t.tx)}</g>`; });
   out.about=card(1280,110+Math.min(about.length,6)*42,t,b,true);
 
-  b=title(t,'stack'); stack.forEach((s,i)=>{ const x=36+i*152;
-    b+=`<g class="p" style="animation-delay:${i*0.2}s">${sq(x,66,140,t.s[0])}${sq(x+50,90,40,sizes[s]?.color||t.s[3])}${tx(x+70,180,cut(s,14),15,t.tx,'text-anchor="middle"')}</g>`; });
-  out.stack=card(1280,236,t,b,true);
+  b=title(t,'stack'); stack.forEach((s,i)=>{ const x=36+(i%8)*152, y=66+Math.floor(i/8)*152;
+    b+=`<g class="p" style="animation-delay:${i*0.2}s">${sq(x,y,140,t.s[0])}${icon(s,x+48,y+24,44,t)}${tx(x+70,y+114,cut(s,14),15,t.tx,'text-anchor="middle"')}</g>`; });
+  out.stack=card(1280,stack.length>8?388:236,t,b,true);
 
   b=title(t,'stats'); [['commits',d.contributionsCollection.totalCommitContributions],['PRs',d.pullRequests.totalCount],['issues',d.issues.totalCount],['stars',repos.reduce((a,r)=>a+r.stargazerCount,0)],['repos',d.repositories.totalCount]].forEach(([l,n],i)=>{
     const h=n?Math.min(9,1+Math.round(Math.log2(n))):0, x=48+i*114;
@@ -91,7 +104,7 @@ function cards(t) {
 
   repos.slice(0,4).forEach((r,i)=>{ out['project'+i]=card(630,170,t,title(t,cut(r.name,38))+tx(32,86,cut(r.description||'No description yet',58),16,t.mu)
     +sq(32,122,14,r.primaryLanguage?.color||t.s[3])+tx(56,135,r.primaryLanguage?.name||'code',15,t.tx),true); });
-  for (const k of ['github',...Object.keys(cfg.links)]) out['link-'+k]=card(300,70,t,sq(30,27,16,t.s[3],0)+tx(62,42,k,20,t.tx));
+  for (const k of ['github',...Object.keys(cfg.links)]) out['link-'+k]=card(300,70,t,icon(k,28,23,24,t)+tx(62,42,k,20,t.tx));
   b=tx(40,52,'$ git push origin main',20,t.tx); for (let i=0;i<60;i++) b+=sq(40+i*20,70,16,t.s[0])+sq(40+i*20,70,16,t.s[3],i*0.07);
   b+=`<g class="p" style="animation-delay:4.5s">${tx(40,122,'Everything up-to-date',17,t.mu)}</g>`;
   out.footer=card(1280,145,t,b);
